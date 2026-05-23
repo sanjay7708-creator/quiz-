@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2><!DOCTYPE html>
+    <div class="quiz-container">
+
+
+    <h2>Simple Interest</h2>
+    <p>10. Find simple interest on ₹1000 at 10% per annum for 2 years.</p>
+    <!-- Options -->
+    <input type="radio" name="q10" value="500"> 500<br>
+    <input type="radio" name="q10" value="600"> 600 <br>
+    <input type="radio" name="q10" value="400"> 400 <br>
+    <input type="radio" name="q10" value="200"> 200 <br><br>
+
+    <button onclick="checkAnswer10()">Submit</button>
+    <p id="result"></p>
+    </div>
+    <button onclick="nxt10()">Next></button>
+    <button onclick="prev10()">< Previous</button>
+
+
+    <script>
+        function checkAnswer10() {
+            let options = document.getElementsByName("q10");
+            let selected = "";
+            let score=localStorage.getItem("score") || 0;
+
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].checked) {
+                    selected = options[i].value;
+                    break;
+                }
+            }
+            if (selected === "200") {
+
+                if(!localStorage.getItem("q10done")){
+                    score++;
+                    localStorage.setItem("score", score);
+                    localStorage.setItem("q10done", "true");
+        }
+                document.getElementById("result").innerText = "Correct Answer!";
+                document.getElementById("result").style.color="green";
+            } else if (selected === "") {
+                document.getElementById("result").innerText = "Please select an option!";
+                document.getElementById("tryAgain").style.display = "inline";
+            } else {
+                document.getElementById("result").innerText = "Wrong Answer!";
+                 document.getElementById("result").style.color="red";
+                document.getElementById("tryAgain").style.display = "inline";
+
+            }
+        }
+        function nxt10(){
+            window.location.href="score.html"
+        }
+        function prev10(){
+            window.location.href="q9.html"
+}
+
+    </script>
+
+
+</body>
+</html>
+<style>
+    body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.quiz-container{
+    background: white;
+    width: 500px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    text-align: left;
+}
+
+h2{
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+p{
+    font-size: 18px;
+    color: #334155;
+    margin-bottom: 20px;
+}
+
+input[type="radio"]{
+    margin: 12px 10px;
+    transform: scale(1.2);
+}
+
+label{
+    font-size: 17px;
+    color: #475569;
+}
+
+button{
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin: 10px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#result, #score{
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #16a34a;
+}
+@media (max-width:600px){
+
+    .quiz-container{
+        padding:20px;
+        border-radius:16px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+
+    p{
+        font-size:16px;
+    }
+
+    button{
+        font-size:16px;
+        padding:12px;
+    }
+}
+</style>
